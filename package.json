@@ -1,0 +1,25 @@
+{
+  "name": "asset-depreciation",
+  "version": "1.0.0",
+  "description": "Asset depreciation calculator API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "depreciation",
+    "asset",
+    "accounting"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}
