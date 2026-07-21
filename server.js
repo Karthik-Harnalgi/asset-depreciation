@@ -1,18 +1,21 @@
-require('dotenv').config();
-const express = require('express');
-const depreciationRoutes = require('./routes/depreciation');
+require("dotenv").config();
+
+const express = require("express");
+const morgan = require("morgan");
 
 const app = express();
+
 const PORT = process.env.PORT || 3000;
 
+// Middleware
 app.use(express.json());
+app.use(morgan("dev"));
 
-app.use('/api/depreciation', depreciationRoutes);
-
-app.get('/health', (req, res) => {
-  res.json({ status: 'OK', timestamp: new Date() });
+// Test Route
+app.get("/", (req, res) => {
+    res.send("Asset Depreciation API is Running");
 });
 
 app.listen(PORT, () => {
-  console.log(`Asset Depreciation Server running on port ${PORT}`);
+    console.log(`Server is running on port ${PORT}`);
 });
