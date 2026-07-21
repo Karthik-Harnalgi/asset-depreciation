@@ -1,58 +1,157 @@
-# Asset Depreciation Calculator
+# Asset Depreciation Calculator API
 
-A Node.js Express server that calculates asset depreciation using different methods.
+This is a simple REST API built using **Node.js** and **Express.js**. It calculates the yearly depreciation of an asset using the **Straight-Line Depreciation** method.
 
 ## Features
 
-- Straight-line depreciation method
-- Declining balance depreciation method
-- RESTful API endpoints
+- Calculate yearly depreciation
+- Generate depreciation schedule for each year
+- Input validation
+- Proper error handling
+- JSON response
+
+---
+
+## Technologies Used
+
+- Node.js
+- Express.js
+- dotenv
+- Morgan
+
+---
 
 ## Installation
+
+Clone the repository:
+
+```bash
+git clone <your-repository-url>
+```
+
+Move into the project folder:
+
+```bash
+cd asset-depreciation
+```
+
+Install the required packages:
 
 ```bash
 npm install
 ```
 
-## Usage
+Create a `.env` file in the project root and add:
+
+```env
+PORT=3000
+```
+
+Start the server:
 
 ```bash
 npm start
 ```
 
-The server will run on `http://localhost:3000`
+or
 
-## API Endpoints
+```bash
+node server.js
+```
 
-### POST /api/depreciation/calculate
+If everything is working correctly, you'll see:
 
-Calculate depreciation for an asset.
+```
+Server running on port 3000
+```
 
-**Request Body:**
+---
+
+## API Endpoint
+
+### POST `/calculate_asset_depreciation`
+
+### Request Body
+
 ```json
 {
-  "assetCost": 10000,
-  "usefulLife": 5,
-  "salvageValue": 1000,
-  "method": "straight-line"
+  "cost": 100000,
+  "salvageValue": 10000,
+  "duration": 5
 }
 ```
 
-**Response:**
+### Sample Response
+
 ```json
 {
-  "method": "Straight-Line",
-  "annualDepreciation": 1800,
-  "schedule": [...]
+  "success": true,
+  "message": "Depreciation calculated successfully",
+  "data": {
+    "cost": 100000,
+    "salvageValue": 10000,
+    "duration": 5,
+    "yearlyDepreciation": 18000,
+    "schedule": [
+      {
+        "year": 1,
+        "depreciation": 18000,
+        "bookValue": 82000
+      }
+    ]
+  }
 }
 ```
 
-## Environment Variables
+---
 
-- `PORT` - Server port (default: 3000)
-- `NODE_ENV` - Environment (development/production)
+## Validation
 
-## Supported Depreciation Methods
+The API checks for:
 
-- `straight-line` - Linear depreciation over useful life
-- `declining-balance` - Double declining balance method
+- Missing fields
+- Invalid data types
+- Cost greater than zero
+- Salvage value cannot be negative
+- Salvage value cannot be greater than cost
+- Duration must be greater than zero
+
+If any validation fails, the API returns a **400 Bad Request** response with an appropriate error message.
+
+---
+
+## Testing
+
+You can test the API using **Postman** or **Thunder Client**.
+
+Example URL:
+
+```
+POST http://localhost:3000/calculate_asset_depreciation
+```
+
+---
+
+## Project Structure
+
+```
+asset-depreciation/
+│
+├── routes/
+│   └── depreciation.js
+│
+├── utils/
+│   └── depreciationCalculator.js
+│
+├── .env
+├── .gitignore
+├── README.md
+├── package.json
+└── server.js
+```
+
+---
+
+## Author
+
+**Karthik Y H**
